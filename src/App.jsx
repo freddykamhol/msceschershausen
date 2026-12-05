@@ -732,13 +732,14 @@ function AppContent() {
 
  return (
  <div className="min-h-screen flex flex-col bg-cream">
- <nav className={`fixed top-0 left-0 right-0 z-50 pointer-events-auto transition-all duration-300 ${scrolled ? 'bg-white/95 backdrop-blur-md shadow-sm py-0 border-b border-border' : 'bg-cream py-1'}`}>
+ <nav className={`fixed top-0 left-0 right-0 z-50 pointer-events-auto transition-all duration-300 ${scrolled ? 'bg-white shadow-sm py-0 border-b border-border' : 'bg-cream py-1'}`}>
  <div className="max-w-7xl mx-auto flex items-center justify-between h-[64px] px-6">
  <Link to="/" className="flex items-center gap-3 group">
  <img src="/logo-desktop.png" alt="MSC Eschershausen" className="h-9 w-auto opacity-90 group-hover:opacity-100 transition-opacity" />
  </Link>
 
- <div className={`${mobileOpen ? 'flex z-40 absolute top-[64px] left-0 right-0 bg-white border-b border-border shadow-xl' : 'hidden'} md:flex md:static md:bg-transparent md:border-0 md:shadow-none md:w-auto md:h-auto flex-col md:flex-row items-center gap-1`}>
+ {/* Desktop Nav */}
+ <div className="hidden md:flex items-center gap-1">
  {navItems.map((item) => (
  <NavLink key={item.path} to={item.path}>
  {item.label}
@@ -746,15 +747,70 @@ function AppContent() {
  ))}
  </div>
 
+ {/* Mobile Menu Button */}
  <button
- className="md:hidden flex flex-col gap-[5px] p-2"
+ className="md:hidden relative z-50 w-10 h-10 flex items-center justify-center rounded-full hover:bg-primary/5 transition-colors"
  onClick={() => setMobileOpen(!mobileOpen)}
  aria-label="Menü"
  >
- <span className={`block w-6 h-[2px] bg-primary transition-transform ${mobileOpen ? 'rotate-45 translate-y-[7px]' : ''}`} />
- <span className={`block w-6 h-[2px] bg-primary transition-opacity ${mobileOpen ? 'opacity-0' : ''}`} />
- <span className={`block w-6 h-[2px] bg-primary transition-transform ${mobileOpen ? '-rotate-45 -translate-y-[7px]' : ''}`} />
+ <div className="flex flex-col gap-[5px] w-5">
+ <span className={`block h-[2px] bg-primary transition-all duration-300 origin-center ${mobileOpen ? 'rotate-45 translate-y-[7px]' : ''}`} />
+ <span className={`block h-[2px] bg-primary transition-all duration-300 ${mobileOpen ? 'opacity-0 scale-x-0' : ''}`} />
+ <span className={`block h-[2px] bg-primary transition-all duration-300 origin-center ${mobileOpen ? '-rotate-45 -translate-y-[7px]' : ''}`} />
+ </div>
  </button>
+
+ {/* Mobile Fullscreen Overlay */}
+ <AnimatePresence>
+ {mobileOpen && (
+ <>
+ <motion.div
+ initial={{ opacity: 0 }}
+ animate={{ opacity: 1 }}
+ exit={{ opacity: 0 }}
+ transition={{ duration: 0.3 }}
+ className="fixed inset-0 z-40 bg-black/20 backdrop-blur-sm md:hidden"
+ onClick={() => setMobileOpen(false)}
+ />
+ <motion.div
+ initial={{ x: '100%' }}
+ animate={{ x: 0 }}
+ exit={{ x: '100%' }}
+ transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+ className="fixed top-0 right-0 bottom-0 z-40 w-[80vw] max-w-[320px] bg-white shadow-2xl md:hidden flex flex-col"
+ >
+ <div className="flex items-center p-6 border-b border-gray-100">
+ <img src="/logo-desktop.png" alt="MSC" className="h-8 w-auto" />
+ </div>
+ <nav className="flex-1 flex flex-col justify-center px-8 gap-2">
+ {navItems.map((item, i) => (
+ <motion.div
+ key={item.path}
+ initial={{ opacity: 0, x: 20 }}
+ animate={{ opacity: 1, x: 0 }}
+ transition={{ delay: 0.1 + i * 0.05 }}
+ >
+ <Link
+ to={item.path}
+ onClick={() => setMobileOpen(false)}
+ className={`block py-4 text-2xl font-heading font-medium tracking-tight transition-colors ${
+ location.pathname === item.path ? 'text-primary' : 'text-gray-800 hover:text-primary'
+ }`}
+ >
+ {item.label}
+ </Link>
+ </motion.div>
+ ))}
+ </nav>
+ <div className="p-6 border-t border-gray-100">
+ <p className="text-xs text-gray-400 uppercase tracking-widest mb-3">Kontakt</p>
+ <a href="mailto:info@msc-eschershausen.de" className="block text-sm text-gray-600 hover:text-primary transition-colors mb-1">info@msc-eschershausen.de</a>
+ <Link to="/kontakt" onClick={() => setMobileOpen(false)} className="block text-sm text-primary font-medium mt-2">Kontaktformular →</Link>
+ </div>
+ </motion.div>
+ </>
+ )}
+ </AnimatePresence>
  </div>
  </nav>
 
@@ -804,6 +860,7 @@ function AppContent() {
  <li><a href="mailto:info@msc-eschershausen.de" className="text-white/50 hover:text-warm-light transition-colors text-[13px]">info@msc-eschershausen.de</a></li>
  <li><Link to="/kontakt" className="text-white/50 hover:text-warm-light transition-colors text-[13px]">Kontaktformular</Link></li>
  <li><Link to="/impressum" className="text-white/50 hover:text-warm-light transition-colors text-[13px]">Impressum</Link></li>
+                    <li><Link to="/datenschutz" className="text-white/50 hover:text-warm-light transition-colors text-[13px]">Datenschutzerklärung</Link></li>
  </ul>
  </div>
  <div>
@@ -812,7 +869,6 @@ function AppContent() {
  {[
  { label: 'ADAC Niedersachsen-Sachsen-Anhalt', url: 'https://www.adac-niedersachsen-sachsen-anhalt.de' },
  { label: 'Stadt Eschershausen', url: 'http://www.eschershausen.digital' },
- { label: 'Taxi Gömann', url: 'https://www.taxi-goemann.de' },
  { label: 'Johanniter OV Holzminden', url: 'https://www.johanniter.de/juh/lv-ndsbr/rv-suedniedersachsen/unsere-standorte-einrichtungen-in-suedniedersachsen/einrichtungen-detailseite/ortsverband-holzminden-475/' },
  { label: 'KA Technologies', url: 'https://katechnologies.de' },
  ].map((link) => (

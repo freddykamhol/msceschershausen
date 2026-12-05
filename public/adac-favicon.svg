@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path d="M32 2L8 14v24l24 26 24-26V14L32 2z" fill="#FFD700"/>
+  <path d="M32 6L12 16v20l20 22 20-22V16L32 6z" fill="#003399"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="18" fill="#FFD700">ADAC</text>
+</svg>
