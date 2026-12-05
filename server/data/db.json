@@ -1,0 +1,1953 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "password": "$2b$10$Hu5Pw9apHerk3jrcNL0gW.0roDbSc7PR9HS1Lau3SN4ygKLdK.EH6",
+      "role": "admin"
+    }
+  ],
+  "news": [
+    {
+      "id": "3",
+      "date": "2024",
+      "title": "Jahreshauptversammlung 2024",
+      "text": "Rückblick auf ein erfolgreiches Vereinsjahr mit positiven Entwicklungen und neuen Mitgliedern.",
+      "image": "/uploads/news/t6h2Ac.webp"
+    }
+  ],
+  "events": [
+    {
+      "id": "2",
+      "date": "2026-05-16",
+      "title": "Spargelfahrt 2026",
+      "desc": "Gemeinsame Ausfahrt in die Spargelsaison",
+      "image": "/uploads/events/t6h2Ac.webp"
+    }
+  ],
+  "gallery": [
+    {
+      "id": "gruenkohl-2024",
+      "title": "Grünkohlwanderung 2024",
+      "name": "Grünkohlwanderung 2024",
+      "cover": "/uploads/gallery/gruenkohl-2024/WhatsApp-Bild-2025-01-18-um-16.48.51_7fe22a5c.webp",
+      "images": [
+        {
+          "id": "gruenkohl-2024-0",
+          "url": "/uploads/gallery/gruenkohl-2024/WhatsApp-Bild-2025-01-18-um-16.48.51_7fe22a5c.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:21.853Z"
+        },
+        {
+          "id": "gruenkohl-2024-1",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0115.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:22.055Z"
+        },
+        {
+          "id": "gruenkohl-2024-2",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0114.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:22.154Z"
+        },
+        {
+          "id": "gruenkohl-2024-3",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0113.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:22.275Z"
+        },
+        {
+          "id": "gruenkohl-2024-4",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0112.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:22.410Z"
+        },
+        {
+          "id": "gruenkohl-2024-5",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0111.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:22.611Z"
+        },
+        {
+          "id": "gruenkohl-2024-6",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0110.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:22.853Z"
+        },
+        {
+          "id": "gruenkohl-2024-7",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0109.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:22.978Z"
+        },
+        {
+          "id": "gruenkohl-2024-8",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0108.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:23.083Z"
+        },
+        {
+          "id": "gruenkohl-2024-9",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0107.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:23.239Z"
+        },
+        {
+          "id": "gruenkohl-2024-10",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0106.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:23.439Z"
+        },
+        {
+          "id": "gruenkohl-2024-11",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0105.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:23.638Z"
+        },
+        {
+          "id": "gruenkohl-2024-12",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0104.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:23.803Z"
+        },
+        {
+          "id": "gruenkohl-2024-13",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0103.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:23.989Z"
+        },
+        {
+          "id": "gruenkohl-2024-14",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0102.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:24.128Z"
+        },
+        {
+          "id": "gruenkohl-2024-15",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0101.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:24.367Z"
+        },
+        {
+          "id": "gruenkohl-2024-16",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0100.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:24.601Z"
+        },
+        {
+          "id": "gruenkohl-2024-17",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0099.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:24.846Z"
+        },
+        {
+          "id": "gruenkohl-2024-18",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0098.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:25.004Z"
+        },
+        {
+          "id": "gruenkohl-2024-19",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0097.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:25.154Z"
+        },
+        {
+          "id": "gruenkohl-2024-20",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0096.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:25.434Z"
+        },
+        {
+          "id": "gruenkohl-2024-21",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0095.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:25.633Z"
+        },
+        {
+          "id": "gruenkohl-2024-22",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0094.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:25.858Z"
+        },
+        {
+          "id": "gruenkohl-2024-23",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0093.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:26.030Z"
+        },
+        {
+          "id": "gruenkohl-2024-24",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0092.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:26.456Z"
+        },
+        {
+          "id": "gruenkohl-2024-25",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0091.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:26.890Z"
+        },
+        {
+          "id": "gruenkohl-2024-26",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0090.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:27.343Z"
+        },
+        {
+          "id": "gruenkohl-2024-27",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0089.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:27.699Z"
+        },
+        {
+          "id": "gruenkohl-2024-28",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0088.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:27.924Z"
+        },
+        {
+          "id": "gruenkohl-2024-29",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0087.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:28.136Z"
+        },
+        {
+          "id": "gruenkohl-2024-30",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0086.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:28.291Z"
+        },
+        {
+          "id": "gruenkohl-2024-31",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0085.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:28.438Z"
+        },
+        {
+          "id": "gruenkohl-2024-32",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0084.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:28.688Z"
+        },
+        {
+          "id": "gruenkohl-2024-33",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0083.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:28.921Z"
+        },
+        {
+          "id": "gruenkohl-2024-34",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0082.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:29.046Z"
+        },
+        {
+          "id": "gruenkohl-2024-35",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0081.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:29.258Z"
+        },
+        {
+          "id": "gruenkohl-2024-36",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0080.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:29.481Z"
+        },
+        {
+          "id": "gruenkohl-2024-37",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0079.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:29.804Z"
+        },
+        {
+          "id": "gruenkohl-2024-38",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0078.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:29.932Z"
+        },
+        {
+          "id": "gruenkohl-2024-39",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0077.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:30.102Z"
+        },
+        {
+          "id": "gruenkohl-2024-40",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0076.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:30.401Z"
+        },
+        {
+          "id": "gruenkohl-2024-41",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0075.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:30.710Z"
+        },
+        {
+          "id": "gruenkohl-2024-42",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0074.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:31.024Z"
+        },
+        {
+          "id": "gruenkohl-2024-43",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0073.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:31.298Z"
+        },
+        {
+          "id": "gruenkohl-2024-44",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0072.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:31.584Z"
+        },
+        {
+          "id": "gruenkohl-2024-45",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0071.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:31.828Z"
+        },
+        {
+          "id": "gruenkohl-2024-46",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0070.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:33.224Z"
+        },
+        {
+          "id": "gruenkohl-2024-47",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0069.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:33.598Z"
+        },
+        {
+          "id": "gruenkohl-2024-48",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0068.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:33.879Z"
+        },
+        {
+          "id": "gruenkohl-2024-49",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0067.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:34.143Z"
+        },
+        {
+          "id": "gruenkohl-2024-50",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0066.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:35.254Z"
+        },
+        {
+          "id": "gruenkohl-2024-51",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0065.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:35.721Z"
+        },
+        {
+          "id": "gruenkohl-2024-52",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0064.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:37.788Z"
+        },
+        {
+          "id": "gruenkohl-2024-53",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0063.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:38.007Z"
+        },
+        {
+          "id": "gruenkohl-2024-54",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0062.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:38.340Z"
+        },
+        {
+          "id": "gruenkohl-2024-55",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0061.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:38.797Z"
+        },
+        {
+          "id": "gruenkohl-2024-56",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0060.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:38.984Z"
+        },
+        {
+          "id": "gruenkohl-2024-57",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0059.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:39.678Z"
+        },
+        {
+          "id": "gruenkohl-2024-58",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0058.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:39.961Z"
+        },
+        {
+          "id": "gruenkohl-2024-59",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0057.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:40.302Z"
+        },
+        {
+          "id": "gruenkohl-2024-60",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0056.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:40.485Z"
+        },
+        {
+          "id": "gruenkohl-2024-61",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0055.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:40.616Z"
+        },
+        {
+          "id": "gruenkohl-2024-62",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0053.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:40.908Z"
+        },
+        {
+          "id": "gruenkohl-2024-63",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0051.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:41.114Z"
+        },
+        {
+          "id": "gruenkohl-2024-64",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0049.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:41.398Z"
+        },
+        {
+          "id": "gruenkohl-2024-65",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0048.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:41.535Z"
+        },
+        {
+          "id": "gruenkohl-2024-66",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0046.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:41.659Z"
+        },
+        {
+          "id": "gruenkohl-2024-67",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0045.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:41.775Z"
+        },
+        {
+          "id": "gruenkohl-2024-68",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0044.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:42.027Z"
+        },
+        {
+          "id": "gruenkohl-2024-69",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0041.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:42.113Z"
+        },
+        {
+          "id": "gruenkohl-2024-70",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0038.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:42.453Z"
+        },
+        {
+          "id": "gruenkohl-2024-71",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0035.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:42.689Z"
+        },
+        {
+          "id": "gruenkohl-2024-72",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0034.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:43.075Z"
+        },
+        {
+          "id": "gruenkohl-2024-73",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0033.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:43.371Z"
+        },
+        {
+          "id": "gruenkohl-2024-74",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0032.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:43.499Z"
+        },
+        {
+          "id": "gruenkohl-2024-75",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0031.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:43.577Z"
+        },
+        {
+          "id": "gruenkohl-2024-76",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0030.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:43.849Z"
+        },
+        {
+          "id": "gruenkohl-2024-77",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0029.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:44.166Z"
+        },
+        {
+          "id": "gruenkohl-2024-78",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0028.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:44.396Z"
+        },
+        {
+          "id": "gruenkohl-2024-79",
+          "url": "/uploads/gallery/gruenkohl-2024/IMG-20250118-WA0027.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:44.712Z"
+        }
+      ]
+    },
+    {
+      "id": "kartoffelbraten-2024",
+      "title": "Kartoffelbraten 2024",
+      "name": "Kartoffelbraten 2024",
+      "cover": "/uploads/gallery/kartoffelbraten-2024/WhatsApp-Bild-2025-01-18-um-16.48.02_4c1778df.webp",
+      "images": [
+        {
+          "id": "kartoffelbraten-2024-0",
+          "url": "/uploads/gallery/kartoffelbraten-2024/WhatsApp-Bild-2025-01-18-um-16.48.02_4c1778df.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:45.129Z"
+        },
+        {
+          "id": "kartoffelbraten-2024-1",
+          "url": "/uploads/gallery/kartoffelbraten-2024/IMG-20250118-WA0025.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:45.426Z"
+        },
+        {
+          "id": "kartoffelbraten-2024-2",
+          "url": "/uploads/gallery/kartoffelbraten-2024/IMG-20250118-WA0024.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:45.683Z"
+        },
+        {
+          "id": "kartoffelbraten-2024-3",
+          "url": "/uploads/gallery/kartoffelbraten-2024/IMG-20250118-WA0023.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:45.905Z"
+        },
+        {
+          "id": "kartoffelbraten-2024-4",
+          "url": "/uploads/gallery/kartoffelbraten-2024/IMG-20250118-WA0022.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:46.097Z"
+        },
+        {
+          "id": "kartoffelbraten-2024-5",
+          "url": "/uploads/gallery/kartoffelbraten-2024/IMG-20250118-WA0021.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:46.303Z"
+        },
+        {
+          "id": "kartoffelbraten-2024-6",
+          "url": "/uploads/gallery/kartoffelbraten-2024/IMG-20250118-WA0020.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:46.583Z"
+        },
+        {
+          "id": "kartoffelbraten-2024-7",
+          "url": "/uploads/gallery/kartoffelbraten-2024/IMG-20250118-WA0019.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:46.786Z"
+        },
+        {
+          "id": "kartoffelbraten-2024-8",
+          "url": "/uploads/gallery/kartoffelbraten-2024/IMG-20250118-WA0018.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:46.954Z"
+        },
+        {
+          "id": "kartoffelbraten-2024-9",
+          "url": "/uploads/gallery/kartoffelbraten-2024/IMG-20250118-WA0017.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:47.161Z"
+        },
+        {
+          "id": "kartoffelbraten-2024-10",
+          "url": "/uploads/gallery/kartoffelbraten-2024/IMG-20250118-WA0013.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:47.417Z"
+        }
+      ]
+    },
+    {
+      "id": "jhv-2024",
+      "title": "Jahreshauptversammlung 2024",
+      "name": "Jahreshauptversammlung 2024",
+      "cover": "/uploads/gallery/jhv-2024/WhatsApp-Bild-2025-01-18-um-16.48.52_4d3432eb.webp",
+      "images": [
+        {
+          "id": "jhv-2024-0",
+          "url": "/uploads/gallery/jhv-2024/WhatsApp-Bild-2025-01-18-um-16.48.52_4d3432eb.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:47.800Z"
+        },
+        {
+          "id": "jhv-2024-1",
+          "url": "/uploads/gallery/jhv-2024/IMG-20250118-WA0054.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:48.002Z"
+        },
+        {
+          "id": "jhv-2024-2",
+          "url": "/uploads/gallery/jhv-2024/IMG-20250118-WA0052.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:48.218Z"
+        },
+        {
+          "id": "jhv-2024-3",
+          "url": "/uploads/gallery/jhv-2024/IMG-20250118-WA0050.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:48.677Z"
+        },
+        {
+          "id": "jhv-2024-4",
+          "url": "/uploads/gallery/jhv-2024/IMG-20250118-WA0047.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:48.897Z"
+        },
+        {
+          "id": "jhv-2024-5",
+          "url": "/uploads/gallery/jhv-2024/IMG-20250118-WA0043.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:49.343Z"
+        },
+        {
+          "id": "jhv-2024-6",
+          "url": "/uploads/gallery/jhv-2024/IMG-20250118-WA0040.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:49.698Z"
+        },
+        {
+          "id": "jhv-2024-7",
+          "url": "/uploads/gallery/jhv-2024/IMG-20250118-WA0039.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:50.006Z"
+        },
+        {
+          "id": "jhv-2024-8",
+          "url": "/uploads/gallery/jhv-2024/IMG-20250118-WA0037.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:50.329Z"
+        }
+      ]
+    },
+    {
+      "id": "gruenkohl-2025",
+      "title": "Grünkohlwanderung 2025",
+      "name": "Grünkohlwanderung 2025",
+      "cover": "/uploads/gallery/gruenkohl-2025/WhatsApp-Bild-2025-01-18-um-16.47.57_c946953d.webp",
+      "images": [
+        {
+          "id": "gruenkohl-2025-0",
+          "url": "/uploads/gallery/gruenkohl-2025/WhatsApp-Bild-2025-01-18-um-16.47.57_c946953d.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:50.580Z"
+        },
+        {
+          "id": "gruenkohl-2025-1",
+          "url": "/uploads/gallery/gruenkohl-2025/IMG-20250118-WA0015.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:50.685Z"
+        },
+        {
+          "id": "gruenkohl-2025-2",
+          "url": "/uploads/gallery/gruenkohl-2025/IMG-20250118-WA0014.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:50.794Z"
+        },
+        {
+          "id": "gruenkohl-2025-3",
+          "url": "/uploads/gallery/gruenkohl-2025/IMG-20250118-WA0013-1.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:50.938Z"
+        },
+        {
+          "id": "gruenkohl-2025-4",
+          "url": "/uploads/gallery/gruenkohl-2025/IMG-20250118-WA0012.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:51.044Z"
+        },
+        {
+          "id": "gruenkohl-2025-5",
+          "url": "/uploads/gallery/gruenkohl-2025/IMG-20250118-WA0011.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:51.133Z"
+        },
+        {
+          "id": "gruenkohl-2025-6",
+          "url": "/uploads/gallery/gruenkohl-2025/IMG-20250118-WA0010.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:51.232Z"
+        },
+        {
+          "id": "gruenkohl-2025-7",
+          "url": "/uploads/gallery/gruenkohl-2025/IMG-20250118-WA0009.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:51.325Z"
+        },
+        {
+          "id": "gruenkohl-2025-8",
+          "url": "/uploads/gallery/gruenkohl-2025/IMG-20250118-WA0008.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:51.410Z"
+        },
+        {
+          "id": "gruenkohl-2025-9",
+          "url": "/uploads/gallery/gruenkohl-2025/IMG-20250118-WA0007.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:51.515Z"
+        }
+      ]
+    },
+    {
+      "id": "spargel-2025",
+      "title": "Spargelfahrt 2025",
+      "name": "Spargelfahrt 2025",
+      "cover": "/uploads/gallery/spargel-2025/IMG-20250521-WA0112.webp",
+      "images": [
+        {
+          "id": "spargel-2025-0",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0112.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:51.652Z"
+        },
+        {
+          "id": "spargel-2025-1",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0111.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:51.777Z"
+        },
+        {
+          "id": "spargel-2025-2",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0110.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:51.892Z"
+        },
+        {
+          "id": "spargel-2025-3",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0109.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:52.006Z"
+        },
+        {
+          "id": "spargel-2025-4",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0108.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:52.120Z"
+        },
+        {
+          "id": "spargel-2025-5",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0107.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:52.230Z"
+        },
+        {
+          "id": "spargel-2025-6",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0106.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:52.346Z"
+        },
+        {
+          "id": "spargel-2025-7",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0105.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:52.470Z"
+        },
+        {
+          "id": "spargel-2025-8",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0104.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:52.581Z"
+        },
+        {
+          "id": "spargel-2025-9",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0103.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:52.798Z"
+        },
+        {
+          "id": "spargel-2025-10",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0102.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:52.899Z"
+        },
+        {
+          "id": "spargel-2025-11",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0101.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:53.025Z"
+        },
+        {
+          "id": "spargel-2025-12",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0100.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:53.130Z"
+        },
+        {
+          "id": "spargel-2025-13",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0099.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:53.236Z"
+        },
+        {
+          "id": "spargel-2025-14",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0098.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:53.350Z"
+        },
+        {
+          "id": "spargel-2025-15",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0097.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:53.478Z"
+        },
+        {
+          "id": "spargel-2025-16",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0096.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:53.619Z"
+        },
+        {
+          "id": "spargel-2025-17",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0095.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:53.748Z"
+        },
+        {
+          "id": "spargel-2025-18",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0094.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:53.870Z"
+        },
+        {
+          "id": "spargel-2025-19",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0093.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:54.016Z"
+        },
+        {
+          "id": "spargel-2025-20",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0092.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:54.171Z"
+        },
+        {
+          "id": "spargel-2025-21",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0091.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:54.295Z"
+        },
+        {
+          "id": "spargel-2025-22",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0090.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:54.421Z"
+        },
+        {
+          "id": "spargel-2025-23",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0089.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:54.520Z"
+        },
+        {
+          "id": "spargel-2025-24",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0088.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:54.629Z"
+        },
+        {
+          "id": "spargel-2025-25",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0087.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:54.751Z"
+        },
+        {
+          "id": "spargel-2025-26",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0086.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:54.917Z"
+        },
+        {
+          "id": "spargel-2025-27",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0085.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:55.102Z"
+        },
+        {
+          "id": "spargel-2025-28",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0084.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:55.307Z"
+        },
+        {
+          "id": "spargel-2025-29",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0083.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:55.482Z"
+        },
+        {
+          "id": "spargel-2025-30",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0082.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:55.716Z"
+        },
+        {
+          "id": "spargel-2025-31",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0081.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:55.895Z"
+        },
+        {
+          "id": "spargel-2025-32",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0080.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:56.020Z"
+        },
+        {
+          "id": "spargel-2025-33",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0079.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:56.236Z"
+        },
+        {
+          "id": "spargel-2025-34",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0078.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:56.436Z"
+        },
+        {
+          "id": "spargel-2025-35",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0077.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:56.636Z"
+        },
+        {
+          "id": "spargel-2025-36",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0076.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:56.904Z"
+        },
+        {
+          "id": "spargel-2025-37",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0075.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:57.179Z"
+        },
+        {
+          "id": "spargel-2025-38",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0074.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:57.391Z"
+        },
+        {
+          "id": "spargel-2025-39",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0073.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:57.582Z"
+        },
+        {
+          "id": "spargel-2025-40",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0072.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:57.847Z"
+        },
+        {
+          "id": "spargel-2025-41",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0071.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:58.019Z"
+        },
+        {
+          "id": "spargel-2025-42",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0070.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:58.209Z"
+        },
+        {
+          "id": "spargel-2025-43",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0069.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:58.372Z"
+        },
+        {
+          "id": "spargel-2025-44",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0068.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:58.574Z"
+        },
+        {
+          "id": "spargel-2025-45",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0067.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:58.711Z"
+        },
+        {
+          "id": "spargel-2025-46",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0066.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:58.820Z"
+        },
+        {
+          "id": "spargel-2025-47",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0065.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:58.987Z"
+        },
+        {
+          "id": "spargel-2025-48",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0064.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:59.155Z"
+        },
+        {
+          "id": "spargel-2025-49",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0063.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:59.361Z"
+        },
+        {
+          "id": "spargel-2025-50",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0062.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:59.642Z"
+        },
+        {
+          "id": "spargel-2025-51",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0061.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:22:59.952Z"
+        },
+        {
+          "id": "spargel-2025-52",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0060.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:00.133Z"
+        },
+        {
+          "id": "spargel-2025-53",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0059.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:00.319Z"
+        },
+        {
+          "id": "spargel-2025-54",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0058.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:00.462Z"
+        },
+        {
+          "id": "spargel-2025-55",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0057.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:00.657Z"
+        },
+        {
+          "id": "spargel-2025-56",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0056.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:01.029Z"
+        },
+        {
+          "id": "spargel-2025-57",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0055.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:01.156Z"
+        },
+        {
+          "id": "spargel-2025-58",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0054.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:01.333Z"
+        },
+        {
+          "id": "spargel-2025-59",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0053.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:01.717Z"
+        },
+        {
+          "id": "spargel-2025-60",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0052.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:01.958Z"
+        },
+        {
+          "id": "spargel-2025-61",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0051.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:02.239Z"
+        },
+        {
+          "id": "spargel-2025-62",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0050.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:02.427Z"
+        },
+        {
+          "id": "spargel-2025-63",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0049.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:02.628Z"
+        },
+        {
+          "id": "spargel-2025-64",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0048.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:02.708Z"
+        },
+        {
+          "id": "spargel-2025-65",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0047.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:02.780Z"
+        },
+        {
+          "id": "spargel-2025-66",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0046.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:02.858Z"
+        },
+        {
+          "id": "spargel-2025-67",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0045.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:02.958Z"
+        },
+        {
+          "id": "spargel-2025-68",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0044.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:03.083Z"
+        },
+        {
+          "id": "spargel-2025-69",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0043.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:03.260Z"
+        },
+        {
+          "id": "spargel-2025-70",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0042.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:03.368Z"
+        },
+        {
+          "id": "spargel-2025-71",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0041.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:03.530Z"
+        },
+        {
+          "id": "spargel-2025-72",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0040.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:03.682Z"
+        },
+        {
+          "id": "spargel-2025-73",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0039.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:03.791Z"
+        },
+        {
+          "id": "spargel-2025-74",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0038.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:03.890Z"
+        },
+        {
+          "id": "spargel-2025-75",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0037.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:04.010Z"
+        },
+        {
+          "id": "spargel-2025-76",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0036.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:04.151Z"
+        },
+        {
+          "id": "spargel-2025-77",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0035.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:04.443Z"
+        },
+        {
+          "id": "spargel-2025-78",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0034.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:04.747Z"
+        },
+        {
+          "id": "spargel-2025-79",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0033.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:04.963Z"
+        },
+        {
+          "id": "spargel-2025-80",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0032.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:05.141Z"
+        },
+        {
+          "id": "spargel-2025-81",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0031.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:05.258Z"
+        },
+        {
+          "id": "spargel-2025-82",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0030.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:05.358Z"
+        },
+        {
+          "id": "spargel-2025-83",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0029.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:05.448Z"
+        },
+        {
+          "id": "spargel-2025-84",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0028.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:05.544Z"
+        },
+        {
+          "id": "spargel-2025-85",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0027.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:05.722Z"
+        },
+        {
+          "id": "spargel-2025-86",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0026.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:05.827Z"
+        },
+        {
+          "id": "spargel-2025-87",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0025.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:05.912Z"
+        },
+        {
+          "id": "spargel-2025-88",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0024.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:06.066Z"
+        },
+        {
+          "id": "spargel-2025-89",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0023.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:06.227Z"
+        },
+        {
+          "id": "spargel-2025-90",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0022.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:06.401Z"
+        },
+        {
+          "id": "spargel-2025-91",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0021.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:06.552Z"
+        },
+        {
+          "id": "spargel-2025-92",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0020.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:06.671Z"
+        },
+        {
+          "id": "spargel-2025-93",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0019.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:06.779Z"
+        },
+        {
+          "id": "spargel-2025-94",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0018.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:06.959Z"
+        },
+        {
+          "id": "spargel-2025-95",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0017.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:07.136Z"
+        },
+        {
+          "id": "spargel-2025-96",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0016.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:07.306Z"
+        },
+        {
+          "id": "spargel-2025-97",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0015.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:07.456Z"
+        },
+        {
+          "id": "spargel-2025-98",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0014.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:07.607Z"
+        },
+        {
+          "id": "spargel-2025-99",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0013.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:07.797Z"
+        },
+        {
+          "id": "spargel-2025-100",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0012.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:07.975Z"
+        },
+        {
+          "id": "spargel-2025-101",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0011.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:08.105Z"
+        },
+        {
+          "id": "spargel-2025-102",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0124.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:08.190Z"
+        },
+        {
+          "id": "spargel-2025-103",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0123.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:08.280Z"
+        },
+        {
+          "id": "spargel-2025-104",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0122.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:08.385Z"
+        },
+        {
+          "id": "spargel-2025-105",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0121.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:08.518Z"
+        },
+        {
+          "id": "spargel-2025-106",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0120.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:08.586Z"
+        },
+        {
+          "id": "spargel-2025-107",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0119.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:08.729Z"
+        },
+        {
+          "id": "spargel-2025-108",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0118.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:08.826Z"
+        },
+        {
+          "id": "spargel-2025-109",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0117.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:08.924Z"
+        },
+        {
+          "id": "spargel-2025-110",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0116.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:09.082Z"
+        },
+        {
+          "id": "spargel-2025-111",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0115.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:09.202Z"
+        },
+        {
+          "id": "spargel-2025-112",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0114.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:09.330Z"
+        },
+        {
+          "id": "spargel-2025-113",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0113.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:09.468Z"
+        },
+        {
+          "id": "spargel-2025-114",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0010.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:09.704Z"
+        },
+        {
+          "id": "spargel-2025-115",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0009.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:09.896Z"
+        },
+        {
+          "id": "spargel-2025-116",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0008.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:10.063Z"
+        },
+        {
+          "id": "spargel-2025-117",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0007.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:10.228Z"
+        },
+        {
+          "id": "spargel-2025-118",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0006.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:10.399Z"
+        },
+        {
+          "id": "spargel-2025-119",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0005.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:10.556Z"
+        },
+        {
+          "id": "spargel-2025-120",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0004.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:10.748Z"
+        },
+        {
+          "id": "spargel-2025-121",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0003.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:10.985Z"
+        },
+        {
+          "id": "spargel-2025-122",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0002.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:11.129Z"
+        },
+        {
+          "id": "spargel-2025-123",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0001.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:11.237Z"
+        },
+        {
+          "id": "spargel-2025-124",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.49_dd430cd5.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:11.342Z"
+        },
+        {
+          "id": "spargel-2025-125",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.49_bebfa82f.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:11.527Z"
+        },
+        {
+          "id": "spargel-2025-126",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.49_4834852e.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:11.690Z"
+        },
+        {
+          "id": "spargel-2025-127",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.48_f412155c.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:11.883Z"
+        },
+        {
+          "id": "spargel-2025-128",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.48_e7cc6287.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:12.117Z"
+        },
+        {
+          "id": "spargel-2025-129",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.48_c61d7f8f.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:12.317Z"
+        },
+        {
+          "id": "spargel-2025-130",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.48_befa8186.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:12.519Z"
+        },
+        {
+          "id": "spargel-2025-131",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.48_be5b8aec.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:12.822Z"
+        },
+        {
+          "id": "spargel-2025-132",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.48_31232095.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:13.068Z"
+        },
+        {
+          "id": "spargel-2025-133",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.48_83a2c917.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:13.492Z"
+        },
+        {
+          "id": "spargel-2025-134",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.48_4cb25449.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:13.814Z"
+        },
+        {
+          "id": "spargel-2025-135",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.48_1fe299f6.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:14.081Z"
+        },
+        {
+          "id": "spargel-2025-136",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.47_f4995af6.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:15.468Z"
+        },
+        {
+          "id": "spargel-2025-137",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.47_c8ba949c.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:15.695Z"
+        },
+        {
+          "id": "spargel-2025-138",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.47_b99a985b.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:15.874Z"
+        },
+        {
+          "id": "spargel-2025-139",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.47_73457d99.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:16.238Z"
+        },
+        {
+          "id": "spargel-2025-140",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.47_30031c34.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:16.665Z"
+        },
+        {
+          "id": "spargel-2025-141",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.47_57c95afe.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:16.983Z"
+        },
+        {
+          "id": "spargel-2025-142",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.47_9e91d14d.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:17.142Z"
+        },
+        {
+          "id": "spargel-2025-143",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.47_8ac2bb8f.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:17.466Z"
+        },
+        {
+          "id": "spargel-2025-144",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.47_4f0b34bc.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:17.690Z"
+        },
+        {
+          "id": "spargel-2025-145",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.47_1cb36f81.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:17.926Z"
+        },
+        {
+          "id": "spargel-2025-146",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.47_0b47ef6f.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:18.022Z"
+        },
+        {
+          "id": "spargel-2025-147",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.46_92936153.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:18.269Z"
+        },
+        {
+          "id": "spargel-2025-148",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.46_8494238f.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:18.355Z"
+        },
+        {
+          "id": "spargel-2025-149",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.46_12e04e34.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:18.566Z"
+        },
+        {
+          "id": "spargel-2025-150",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.46_7d4cd13e.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:18.755Z"
+        },
+        {
+          "id": "spargel-2025-151",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.46_3e2e5b10.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:18.961Z"
+        },
+        {
+          "id": "spargel-2025-152",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.46_2c2204c5.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:19.155Z"
+        },
+        {
+          "id": "spargel-2025-153",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.46_0ffbf6f9.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:19.245Z"
+        },
+        {
+          "id": "spargel-2025-154",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.45_89cc09a5.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:19.329Z"
+        },
+        {
+          "id": "spargel-2025-155",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.45_29b41df3.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:19.463Z"
+        },
+        {
+          "id": "spargel-2025-156",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.23_db401daa.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:19.648Z"
+        },
+        {
+          "id": "spargel-2025-157",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.23_d6c7c0c8.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:19.868Z"
+        },
+        {
+          "id": "spargel-2025-158",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.23_b9e28666.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:20.074Z"
+        },
+        {
+          "id": "spargel-2025-159",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.23_84634668.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:20.243Z"
+        },
+        {
+          "id": "spargel-2025-160",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.23_15425b07.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:20.428Z"
+        },
+        {
+          "id": "spargel-2025-161",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.23_8bd1fca1.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:20.607Z"
+        },
+        {
+          "id": "spargel-2025-162",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.23_6cf95fab.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:20.766Z"
+        },
+        {
+          "id": "spargel-2025-163",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.22_ee809d6f.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:20.891Z"
+        },
+        {
+          "id": "spargel-2025-164",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.22_c4629d66.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:21.050Z"
+        },
+        {
+          "id": "spargel-2025-165",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.22_2412d051.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:21.234Z"
+        },
+        {
+          "id": "spargel-2025-166",
+          "url": "/uploads/gallery/spargel-2025/WhatsApp-Bild-2025-05-21-um-10.00.22_6e671200.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:21.473Z"
+        },
+        {
+          "id": "spargel-2025-167",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0162.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:21.834Z"
+        },
+        {
+          "id": "spargel-2025-168",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0155.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:22.154Z"
+        },
+        {
+          "id": "spargel-2025-169",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0154.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:22.444Z"
+        },
+        {
+          "id": "spargel-2025-170",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0153.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:22.684Z"
+        },
+        {
+          "id": "spargel-2025-171",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0152.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:22.954Z"
+        },
+        {
+          "id": "spargel-2025-172",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0151.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:23.287Z"
+        },
+        {
+          "id": "spargel-2025-173",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0150.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:23.465Z"
+        },
+        {
+          "id": "spargel-2025-174",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0149.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:23.701Z"
+        },
+        {
+          "id": "spargel-2025-175",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0148.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:24.003Z"
+        },
+        {
+          "id": "spargel-2025-176",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0147.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:24.271Z"
+        },
+        {
+          "id": "spargel-2025-177",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0146.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:24.599Z"
+        },
+        {
+          "id": "spargel-2025-178",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0145.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:24.982Z"
+        },
+        {
+          "id": "spargel-2025-179",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0144.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:25.082Z"
+        },
+        {
+          "id": "spargel-2025-180",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0143.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:25.336Z"
+        },
+        {
+          "id": "spargel-2025-181",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0142.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:25.584Z"
+        },
+        {
+          "id": "spargel-2025-182",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0141.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:25.873Z"
+        },
+        {
+          "id": "spargel-2025-183",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0140.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:26.134Z"
+        },
+        {
+          "id": "spargel-2025-184",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0139.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:26.409Z"
+        },
+        {
+          "id": "spargel-2025-185",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0138.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:26.684Z"
+        },
+        {
+          "id": "spargel-2025-186",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0137.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:26.888Z"
+        },
+        {
+          "id": "spargel-2025-187",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0136.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:27.229Z"
+        },
+        {
+          "id": "spargel-2025-188",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0135.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:27.546Z"
+        },
+        {
+          "id": "spargel-2025-189",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0134.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:27.818Z"
+        },
+        {
+          "id": "spargel-2025-190",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0133.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:27.980Z"
+        },
+        {
+          "id": "spargel-2025-191",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0132.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:28.153Z"
+        },
+        {
+          "id": "spargel-2025-192",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0131.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:28.436Z"
+        },
+        {
+          "id": "spargel-2025-193",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0130.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:28.745Z"
+        },
+        {
+          "id": "spargel-2025-194",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0129.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:28.865Z"
+        },
+        {
+          "id": "spargel-2025-195",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0128.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:29.096Z"
+        },
+        {
+          "id": "spargel-2025-196",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0127.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:29.203Z"
+        },
+        {
+          "id": "spargel-2025-197",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0126.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:29.292Z"
+        },
+        {
+          "id": "spargel-2025-198",
+          "url": "/uploads/gallery/spargel-2025/IMG-20250521-WA0125.webp",
+          "title": "",
+          "uploadedAt": "2026-12-05T12:23:29.418Z"
+        }
+      ]
+    }
+  ],
+  "messages": [
+    {
+      "id": "5ac04da1-9dd5-44e9-8b26-9e7da292bf78",
+      "name": "Freddy",
+      "email": "fredddy@freddy.de",
+      "text": "cgfchgv",
+      "consent": true,
+      "createdAt": "2026-12-05T12:47:35.736Z",
+      "read": true,
+      "replied": false
+    }
+  ],
+  "smtp": {
+    "host": "",
+    "port": 587,
+    "user": "",
+    "pass": "",
+    "secure": false,
+    "from": "info@msc-eschershausen.de",
+    "pop3Host": "",
+    "pop3Port": 995,
+    "pop3User": "",
+    "pop3Pass": "",
+    "pop3Secure": true,
+    "pop3AutoPost": false,
+    "pop3Whitelist": [],
+    "pop3NotifyNews": false,
+    "pop3NotifyEvents": false,
+    "pop3NotifyGallery": false
+  }
+}
