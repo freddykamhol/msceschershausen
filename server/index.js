@@ -647,6 +647,10 @@ function startImapPolling() {
 startImapPolling();
 
 
+// Health check for Plesk/hosting platforms
+app.get("/health", (req, res) => res.status(200).json({ status: "ok", timestamp: new Date().toISOString() }));
+console.log("[START] Server initializing on port " + PORT);
+
 // --- FRONTEND STATIC SERVING (fix whitescreen) ---
 const distDir = join(__dirname, '..', 'dist');
 if (existsSync(distDir)) {
@@ -659,8 +663,5 @@ if (existsSync(distDir)) {
   console.warn('[WARN] dist/ not found. Run npm run build.');
 }
 
-// Health check for Plesk/hosting platforms
-app.get("/health", (req, res) => res.status(200).json({ status: "ok", timestamp: new Date().toISOString() }));
-console.log("[START] Server initializing on port " + PORT);
 
 app.listen(PORT, () => console.log(`MSC Backend running on http://localhost:${PORT}`));
