@@ -608,13 +608,15 @@ function imapRequest(imap, send) {
   });
 }
 
-async function archiveMailbox(imap) {
-  const boxes = await imapRequest(imap, done => imap.getBoxes(done));
+async function findOrCreateArchive(imap, prefix) {
+  const boxes = await imapRequest(imap, done => imap.getBoxes(prefix, done));
   const mailboxes = [];
   function collect(children, prefix = '') {
     for (const [name, box] of Object.entries(children || {})) {
       const path = prefix + name;
-      if (!box.attribs?.includes('\\Noselect')) mailboxes.push({ name, path, box });
+      if ((!prefix || path.startsWith(prefix)) && !box.attribs?.includes('\\Noselect')) {
+        mailboxes.push({ name, path, box });
+      }
       collect(box.children, path + (box.delimiter || ''));
     }
   }
@@ -623,8 +625,21 @@ async function archiveMailbox(imap) {
     || mailboxes.find(({ name }) => /^(archive|archiv)$/i.test(name));
   if (archive) return archive.path;
 
-  await imapRequest(imap, done => imap.addBox('Archiv', done));
-  return 'Archiv';
+  const path = prefix + 'Archiv';
+  await imapRequest(imap, done => imap.addBox(path, done));
+  return path;
+}
+
+async function archiveMailbox(imap) {
+  const prefix = imap.namespaces?.personal?.[0]?.prefix || '';
+  try {
+    return await findOrCreateArchive(imap, prefix);
+  } catch (err) {
+    // Some servers require an INBOX namespace without advertising it.
+    const inboxPrefix = /prefixed with:\s*(INBOX[./])/i.exec(err.message)?.[1];
+    if (prefix || !inboxPrefix) throw err;
+    return findOrCreateArchive(imap, inboxPrefix.toUpperCase());
+  }
 }
 
 function readInboxMail(imap, uid) {
