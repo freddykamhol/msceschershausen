@@ -676,21 +676,35 @@ app.post('/api/admin/pop3-test', authMiddleware, async (req, res) => {
   const db = loadDb();
   const smtp = db.smtp;
   if (!smtp.pop3Host || !smtp.pop3User || !smtp.pop3Pass) return res.status(400).json({ error: 'POP3 nicht vollständig konfiguriert' });
-  try {
-    const imap = new Imap({
-      user: smtp.pop3User, password: smtp.pop3Pass,
-      host: smtp.pop3Host, port: smtp.pop3Port || 995,
-      tls: smtp.pop3Secure !== false,
-      tlsOptions: { rejectUnauthorized: false }
-    });
-    await new Promise((resolve, reject) => {
+  function tryConnect(useTls) {
+    return new Promise((resolve, reject) => {
+      const imap = new Imap({
+        user: smtp.pop3User, password: smtp.pop3Pass,
+        host: smtp.pop3Host, port: smtp.pop3Port || (useTls ? 995 : 110),
+        tls: useTls,
+        tlsOptions: { rejectUnauthorized: false }
+      });
       imap.once('ready', () => { imap.end(); resolve(); });
       imap.once('error', reject);
       imap.connect();
     });
-    res.json({ ok: true, message: 'POP3-Verbindung erfolgreich' });
-  } catch (err) {
-    res.status(500).json({ error: err.message });
+  }
+  const preferredTls = smtp.pop3Secure !== false;
+  try {
+    await tryConnect(preferredTls);
+    res.json({ ok: true, message: 'POP3-Verbindung erfolgreich (' + (preferredTls ? 'TLS' : 'unverschlüsselt') + ')' });
+  } catch (firstErr) {
+    const isSslError = firstErr.message && (firstErr.message.includes('wrong version') || firstErr.message.includes('SSL'));
+    if (isSslError) {
+      try {
+        await tryConnect(!preferredTls);
+        res.json({ ok: true, message: 'POP3-Verbindung erfolgreich (' + (!preferredTls ? 'unverschlüsselt' : 'TLS') + ' – Fallback)' });
+      } catch (secondErr) {
+        res.status(500).json({ error: 'TLS: ' + firstErr.message + ' | Non-TLS: ' + secondErr.message });
+      }
+    } else {
+      res.status(500).json({ error: firstErr.message });
+    }
   }
 });
 
