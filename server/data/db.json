@@ -1940,7 +1940,7 @@
     "secure": false,
     "from": "info@msc-eschershausen.de",
     "pop3Host": "",
-    "pop3Port": 995,
+    "pop3Port": 993,
     "pop3User": "",
     "pop3Pass": "",
     "pop3Secure": true,

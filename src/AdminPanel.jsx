@@ -369,16 +369,16 @@ export default function AdminPanel({ onClose }) {
  async function testPop3() {
  try {
  await api('/api/admin/pop3-test', { method: 'POST' });
- setToast('POP3-Verbindung erfolgreich');
+ setToast('IMAP-Verbindung erfolgreich');
  } catch (err) {
- setToast(err.message || 'POP3-Test fehlgeschlagen');
+ setToast(err.message || 'IMAP-Test fehlgeschlagen');
  }
  }
 
  async function fetchNow() {
  try {
  await api('/api/admin/pop3-fetch-now', { method: 'POST' });
- setToast('POP3-Abruf abgeschlossen');
+ setToast('IMAP-Abruf abgeschlossen');
  loadData(activeTab);
  } catch (err) {
  setToast(err.message || 'Fehler beim Abruf');
@@ -961,7 +961,7 @@ export default function AdminPanel({ onClose }) {
         </motion.div>
       ))}
 
- {/* SMTP + POP3 SETTINGS */}
+ {/* SMTP + IMAP SETTINGS */}
       {activeTab === 'smtp' && (
         <div className="space-y-6">
           {/* SMTP Section */}
@@ -1002,19 +1002,19 @@ export default function AdminPanel({ onClose }) {
             </div>
           </div>
 
-          {/* POP3 Section */}
+          {/* IMAP Section */}
           <div className="bg-white rounded-2xl border border-gray-100 shadow-xl shadow-gray-100/50 p-6 sm:p-8">
-            <h3 className="text-lg font-bold text-gray-900 mb-2">POP3 Einstellungen (Empfang)</h3>
+            <h3 className="text-lg font-bold text-gray-900 mb-2">IMAP Einstellungen (Empfang)</h3>
             <p className="text-gray-400 text-sm mb-6">Konfigurieren Sie den E-Mail-Empfang für automatisches Posten von News und Terminen.</p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">POP3 Host</label>
-                <input className={inputClass} value={formData.pop3Host ?? smtp.pop3Host ?? ''} onChange={(e) => setFormData({ ...formData, pop3Host: e.target.value })} placeholder="pop3.beispiel.de" />
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">IMAP Host</label>
+                <input className={inputClass} value={formData.pop3Host ?? smtp.pop3Host ?? ''} onChange={(e) => setFormData({ ...formData, pop3Host: e.target.value })} placeholder="imap.beispiel.de" />
               </div>
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">POP3 Port</label>
-                <input className={inputClass} type="number" value={formData.pop3Port ?? smtp.pop3Port ?? 995} onChange={(e) => setFormData({ ...formData, pop3Port: Number(e.target.value) })} />
+                <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">IMAP Port</label>
+                <input className={inputClass} type="number" value={formData.pop3Port ?? smtp.pop3Port ?? ((formData.pop3Secure ?? smtp.pop3Secure ?? true) ? 993 : 143)} onChange={(e) => setFormData({ ...formData, pop3Port: Number(e.target.value) })} />
               </div>
               <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Benutzer</label>
@@ -1044,7 +1044,7 @@ export default function AdminPanel({ onClose }) {
 
             {/* Push-Bereiche */}
             <div className="border-t border-gray-100 pt-6 mb-6">
-              <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-4">POP3 Push-Bereiche</label>
+              <label className="block text-xs font-bold uppercase tracking-wider text-gray-400 mb-4">IMAP Push-Bereiche</label>
               <div className="space-y-3">
                 {[
                   { key: 'pop3NotifyNews', label: 'News' },
@@ -1072,7 +1072,7 @@ export default function AdminPanel({ onClose }) {
                   onChange={(e) => setFormData({ ...formData, pop3Secure: e.target.checked })}
                   className="w-5 h-5 rounded border-gray-300 text-primary focus:ring-primary/20"
                 />
-                <span className="text-sm font-medium text-gray-700">POP3 TLS/SSL verwenden</span>
+                <span className="text-sm font-medium text-gray-700">Direktes TLS verwenden (Standardport 993)</span>
               </label>
             </div>
 
@@ -1109,7 +1109,7 @@ export default function AdminPanel({ onClose }) {
 
           {/* Save Button */}
           <div className="bg-white rounded-2xl border border-gray-100 shadow-xl shadow-gray-100/50 p-6 sm:p-8">
-            <div className="flex gap-3 flex-wrap"><button onClick={handleSave} className={btnPrimary}>Alle Einstellungen speichern</button>{activeTab === 'smtp' && <><button onClick={fetchNow} className={btnSecondary}>Jetzt abrufen</button><button onClick={testSmtp} className={btnSecondary}>SMTP testen</button><button onClick={testPop3} className={btnSecondary}>POP3 testen</button></>}</div>
+            <div className="flex gap-3 flex-wrap"><button onClick={handleSave} className={btnPrimary}>Alle Einstellungen speichern</button>{activeTab === 'smtp' && <><button onClick={fetchNow} className={btnSecondary}>Jetzt abrufen</button><button onClick={testSmtp} className={btnSecondary}>SMTP testen</button><button onClick={testPop3} className={btnSecondary}>IMAP testen</button></>}</div>
           </div>
         </div>
       )}

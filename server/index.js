@@ -507,23 +507,46 @@ app.delete('/api/admin/gallery/:catId/images/:imgId', authMiddleware, (req, res)
 // --- IMAP AUTO-POST SERVICE (Poll every 10 minutes) ---
 let imapInterval = null;
 
-async function processAutoPost() {
-  const db = loadDb();
-  const smtp = db.smtp;
-  
-  if (!smtp.pop3AutoPost || !smtp.pop3Host || !smtp.pop3User || !smtp.pop3Pass) return;
-  
-  const imap = new Imap({
+function createImapConnection(smtp) {
+  const host = smtp.pop3Host?.trim();
+  if (!host || !smtp.pop3User || !smtp.pop3Pass) {
+    throw new Error('IMAP ist nicht vollständig konfiguriert.');
+  }
+
+  const tls = smtp.pop3Secure !== false;
+  const port = Number(smtp.pop3Port || (tls ? 993 : 143));
+  if (port === 995 || port === 110) {
+    throw new Error('Für den Empfang den IMAP-Host und Port 993 mit direktem TLS eintragen.');
+  }
+  if ((port === 143 && tls) || (port === 993 && !tls)) {
+    throw new Error('IMAP-Port und Verschlüsselung passen nicht zusammen. Für direktes TLS Port 993 verwenden.');
+  }
+
+  return new Imap({
     user: smtp.pop3User,
     password: smtp.pop3Pass,
-    host: smtp.pop3Host,
-    port: smtp.pop3Port || 995,
-    tls: smtp.pop3Secure !== false,
-    tlsOptions: { rejectUnauthorized: false },
+    host,
+    port,
+    tls,
+    tlsOptions: { servername: host },
     authTimeout: 10000,
     connTimeout: 10000
   });
+}
 
+function imapErrorMessage(err) {
+  if (err.code === 'ERR_SSL_WRONG_VERSION_NUMBER' || /wrong version number/i.test(err.message)) {
+    return 'Der Mailserver antwortet auf diesem Port ohne direktes TLS. IMAP-Host und TLS-Port prüfen (üblicherweise 993).';
+  }
+  return err.message;
+}
+
+async function processAutoPost({ manual = false } = {}) {
+  const db = loadDb();
+  const smtp = db.smtp;
+  if (!manual && !smtp.pop3AutoPost) return;
+
+  const imap = createImapConnection(smtp);
   try {
     await new Promise((resolve, reject) => {
       imap.once('ready', () => {
@@ -532,10 +555,8 @@ async function processAutoPost() {
           
           // Search for UNSEEN messages
           imap.search(['UNSEEN'], (err, results) => {
-            if (err || !results.length) {
-              imap.end();
-              return resolve();
-            }
+            if (err) return reject(err);
+            if (!results.length) return resolve();
 
             const f = imap.fetch(results, { bodies: '' });
             let processed = 0;
@@ -553,10 +574,10 @@ async function processAutoPost() {
                   const isAllowed = whitelist.length === 0 || whitelist.some(w => sender.includes(w));
                   
                   if (!isAllowed) {
-                    console.log(`[POP3] Nachricht von ${sender} nicht in Whitelist - übersprungen`);
+                    console.log(`[IMAP] Nachricht von ${sender} nicht in Whitelist - übersprungen`);
                     // Mark as seen to avoid reprocessing
                     imap.addFlags(results, ['\\Seen'], () => {});
-                    if (++processed === total) { imap.end(); resolve(); }
+                    if (++processed === total) resolve();
                     return;
                   }
 
@@ -600,53 +621,55 @@ async function processAutoPost() {
                   
                   if (subject.toLowerCase().includes('news') && smtp.pop3NotifyNews && title) {
                     db.news.unshift({ id, date: year || new Date().getFullYear().toString(), title, text: bodyText || textContent, image: imageUrl, createdAt: now });
-                    console.log(`[POP3] News erstellt: "${title}" von ${sender}`);
+                    console.log(`[IMAP] News erstellt: "${title}" von ${sender}`);
                   } else if ((subject.toLowerCase().includes('termin') || subject.toLowerCase().includes('event')) && smtp.pop3NotifyEvents && title) {
                     // Try to parse date from text or use today
                     const dateMatch = textContent.match(/(\d{4}-\d{2}-\d{2})/);
                     const eventDate = dateMatch ? dateMatch[1] : now.split('T')[0];
                     db.events.unshift({ id, date: eventDate, title, desc: bodyText || textContent, image: imageUrl, createdAt: now });
-                    console.log(`[POP3] Termin erstellt: "${title}" von ${sender}`);
+                    console.log(`[IMAP] Termin erstellt: "${title}" von ${sender}`);
                   } else {
-                    console.log(`[POP3] Betreff "${subject}" passt zu keinem aktivierten Bereich oder Titel fehlt`);
+                    console.log(`[IMAP] Betreff "${subject}" passt zu keinem aktivierten Bereich oder Titel fehlt`);
                   }
                   
                   saveDb(db);
                   
                 } catch (parseErr) {
-                  console.error('[POP3] Fehler beim Verarbeiten:', parseErr.message);
+                  console.error('[IMAP] Fehler beim Verarbeiten:', parseErr.message);
                 }
                 
-                if (++processed === total) { imap.end(); resolve(); }
+                if (++processed === total) resolve();
               });
             });
             
             f.once('error', reject);
-            f.once('end', () => { if (processed === 0) { imap.end(); resolve(); } });
+            f.once('end', () => { if (processed === 0) resolve(); });
           });
         });
       });
       
-      imap.once('error', reject);
+      imap.on('error', reject);
+      imap.once('end', () => reject(new Error('Die IMAP-Verbindung wurde vorzeitig beendet.')));
       imap.connect();
     });
-  } catch (err) {
-    console.error('[POP3] Verbindungsfehler:', err.message);
+  } finally {
+    imap.end();
   }
 }
 
 // Start polling interval
 function startImapPolling() {
+  const poll = () => processAutoPost().catch(err => {
+    console.error('[IMAP] Verbindungsfehler:', imapErrorMessage(err));
+  });
   if (imapInterval) clearInterval(imapInterval);
-  imapInterval = setInterval(processAutoPost, 10 * 60 * 1000); // 10 minutes
-  // Also run once on startup after 5 seconds
-  setTimeout(processAutoPost, 5000);
-  console.log('[POP3] Auto-Post Polling gestartet (alle 10 Minuten)');
+  imapInterval = setInterval(poll, 10 * 60 * 1000);
+  setTimeout(poll, 5000);
+  console.log('[IMAP] Auto-Post Polling gestartet (alle 10 Minuten)');
 }
 
 startImapPolling();
 
-// Manual POP3 fetch endpoint
 // SMTP test endpoint
 app.post('/api/admin/smtp-test', authMiddleware, async (req, res) => {
   const db = loadDb();
@@ -671,49 +694,32 @@ app.post('/api/admin/smtp-test', authMiddleware, async (req, res) => {
   }
 });
 
-// POP3 test endpoint
+// Keep existing API paths for saved clients.
 app.post('/api/admin/pop3-test', authMiddleware, async (req, res) => {
-  const db = loadDb();
-  const smtp = db.smtp;
-  if (!smtp.pop3Host || !smtp.pop3User || !smtp.pop3Pass) return res.status(400).json({ error: 'POP3 nicht vollständig konfiguriert' });
-  function tryConnect(useTls) {
-    return new Promise((resolve, reject) => {
-      const imap = new Imap({
-        user: smtp.pop3User, password: smtp.pop3Pass,
-        host: smtp.pop3Host, port: smtp.pop3Port || (useTls ? 995 : 110),
-        tls: useTls,
-        tlsOptions: { rejectUnauthorized: false }
-      });
-      imap.once('ready', () => { imap.end(); resolve(); });
-      imap.once('error', reject);
-      imap.connect();
-    });
-  }
-  const preferredTls = smtp.pop3Secure !== false;
   try {
-    await tryConnect(preferredTls);
-    res.json({ ok: true, message: 'POP3-Verbindung erfolgreich (' + (preferredTls ? 'TLS' : 'unverschlüsselt') + ')' });
-  } catch (firstErr) {
-    const isSslError = firstErr.message && (firstErr.message.includes('wrong version') || firstErr.message.includes('SSL'));
-    if (isSslError) {
-      try {
-        await tryConnect(!preferredTls);
-        res.json({ ok: true, message: 'POP3-Verbindung erfolgreich (' + (!preferredTls ? 'unverschlüsselt' : 'TLS') + ' – Fallback)' });
-      } catch (secondErr) {
-        res.status(500).json({ error: 'TLS: ' + firstErr.message + ' | Non-TLS: ' + secondErr.message });
-      }
-    } else {
-      res.status(500).json({ error: firstErr.message });
+    const imap = createImapConnection(loadDb().smtp);
+    try {
+      await new Promise((resolve, reject) => {
+        imap.once('ready', resolve);
+        imap.on('error', reject);
+        imap.once('end', () => reject(new Error('Die IMAP-Verbindung wurde vorzeitig beendet.')));
+        imap.connect();
+      });
+    } finally {
+      imap.end();
     }
+    res.json({ ok: true, message: 'IMAP-Verbindung erfolgreich' });
+  } catch (err) {
+    res.status(500).json({ error: imapErrorMessage(err) });
   }
 });
 
 app.post('/api/admin/pop3-fetch-now', authMiddleware, async (req, res) => {
   try {
-    await processAutoPost();
-    res.json({ ok: true, message: 'POP3-Abruf abgeschlossen' });
+    await processAutoPost({ manual: true });
+    res.json({ ok: true, message: 'IMAP-Abruf abgeschlossen' });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ error: imapErrorMessage(err) });
   }
 });
 
