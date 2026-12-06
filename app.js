@@ -15,7 +15,7 @@ app.use(express.static(join(__dirname, 'dist')));
 // that expect an app.js in the project root.
 
 // Fallback to index.html for SPA routing
-app.get('*', (req, res) => {
+app.get('/{*path}', (req, res) => {
   res.sendFile(join(__dirname, 'dist', 'index.html'));
 });
 
