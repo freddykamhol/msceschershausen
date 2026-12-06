@@ -647,6 +647,53 @@ function startImapPolling() {
 startImapPolling();
 
 // Manual POP3 fetch endpoint
+// SMTP test endpoint
+app.post('/api/admin/smtp-test', authMiddleware, async (req, res) => {
+  const db = loadDb();
+  const smtp = db.smtp;
+  if (!smtp.host || !smtp.user || !smtp.pass) return res.status(400).json({ error: 'SMTP nicht vollständig konfiguriert' });
+  try {
+    const transporter = nodemailer.createTransport({
+      host: smtp.host, port: smtp.port, secure: smtp.secure || false,
+      auth: { user: smtp.user, pass: smtp.pass }
+    });
+    await transporter.verify();
+    await transporter.sendMail({
+      from: smtp.from || smtp.user,
+      to: smtp.from || smtp.user,
+      subject: 'MSC Eschershausen – SMTP-Test',
+      text: 'Die SMTP-Verbindung funktioniert korrekt.',
+      html: '<p>Die SMTP-Verbindung funktioniert korrekt.</p><p>Zeit: ' + new Date().toLocaleString('de-DE') + '</p>'
+    });
+    res.json({ ok: true, message: 'Test-E-Mail erfolgreich gesendet' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+// POP3 test endpoint
+app.post('/api/admin/pop3-test', authMiddleware, async (req, res) => {
+  const db = loadDb();
+  const smtp = db.smtp;
+  if (!smtp.pop3Host || !smtp.pop3User || !smtp.pop3Pass) return res.status(400).json({ error: 'POP3 nicht vollständig konfiguriert' });
+  try {
+    const imap = new Imap({
+      user: smtp.pop3User, password: smtp.pop3Pass,
+      host: smtp.pop3Host, port: smtp.pop3Port || 995,
+      tls: smtp.pop3Secure !== false,
+      tlsOptions: { rejectUnauthorized: false }
+    });
+    await new Promise((resolve, reject) => {
+      imap.once('ready', () => { imap.end(); resolve(); });
+      imap.once('error', reject);
+      imap.connect();
+    });
+    res.json({ ok: true, message: 'POP3-Verbindung erfolgreich' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 app.post('/api/admin/pop3-fetch-now', authMiddleware, async (req, res) => {
   try {
     await processAutoPost();

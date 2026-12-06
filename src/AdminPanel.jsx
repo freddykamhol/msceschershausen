@@ -357,6 +357,24 @@ export default function AdminPanel({ onClose }) {
     setWhitelistList(whitelistList.filter(e => e !== email));
   }
 
+ async function testSmtp() {
+ try {
+ await api('/api/admin/smtp-test', { method: 'POST' });
+ setToast('SMTP-Test erfolgreich – E-Mail gesendet');
+ } catch (err) {
+ setToast(err.message || 'SMTP-Test fehlgeschlagen');
+ }
+ }
+
+ async function testPop3() {
+ try {
+ await api('/api/admin/pop3-test', { method: 'POST' });
+ setToast('POP3-Verbindung erfolgreich');
+ } catch (err) {
+ setToast(err.message || 'POP3-Test fehlgeschlagen');
+ }
+ }
+
  async function fetchNow() {
  try {
  await api('/api/admin/pop3-fetch-now', { method: 'POST' });
@@ -1091,7 +1109,7 @@ export default function AdminPanel({ onClose }) {
 
           {/* Save Button */}
           <div className="bg-white rounded-2xl border border-gray-100 shadow-xl shadow-gray-100/50 p-6 sm:p-8">
-            <div className="flex gap-3 flex-wrap"><button onClick={handleSave} className={btnPrimary}>Alle Einstellungen speichern</button>{activeTab === 'smtp' && <button onClick={fetchNow} className={btnSecondary}>Jetzt abrufen</button>}</div>
+            <div className="flex gap-3 flex-wrap"><button onClick={handleSave} className={btnPrimary}>Alle Einstellungen speichern</button>{activeTab === 'smtp' && <><button onClick={fetchNow} className={btnSecondary}>Jetzt abrufen</button><button onClick={testSmtp} className={btnSecondary}>SMTP testen</button><button onClick={testPop3} className={btnSecondary}>POP3 testen</button></>}</div>
           </div>
         </div>
       )}
