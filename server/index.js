@@ -647,4 +647,16 @@ function startImapPolling() {
 startImapPolling();
 
 
+// --- FRONTEND STATIC SERVING (fix whitescreen) ---
+const distDir = join(__dirname, '..', 'dist');
+if (existsSync(distDir)) {
+  app.use(express.static(distDir, { maxAge: '1y', immutable: true, etag: true }));
+  app.get('{*path}', (req, res, next) => {
+    if (req.path.startsWith('/api/') || req.path.startsWith('/uploads/') || req.path.startsWith('/images/')) return next();
+    res.sendFile(join(distDir, 'index.html'));
+  });
+} else {
+  console.warn('[WARN] dist/ not found. Run npm run build.');
+}
+
 app.listen(PORT, () => console.log(`MSC Backend running on http://localhost:${PORT}`));
