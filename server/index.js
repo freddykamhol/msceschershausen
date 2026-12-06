@@ -646,6 +646,16 @@ function startImapPolling() {
 
 startImapPolling();
 
+// Manual POP3 fetch endpoint
+app.post('/api/admin/pop3-fetch-now', authMiddleware, async (req, res) => {
+  try {
+    await processAutoPost();
+    res.json({ ok: true, message: 'POP3-Abruf abgeschlossen' });
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 
 // Health check for Plesk/hosting platforms
 app.get("/health", (req, res) => res.status(200).json({ status: "ok", timestamp: new Date().toISOString() }));

@@ -357,6 +357,16 @@ export default function AdminPanel({ onClose }) {
     setWhitelistList(whitelistList.filter(e => e !== email));
   }
 
+ async function fetchNow() {
+ try {
+ await api('/api/admin/pop3-fetch-now', { method: 'POST' });
+ setToast('POP3-Abruf abgeschlossen');
+ loadData(activeTab);
+ } catch (err) {
+ setToast(err.message || 'Fehler beim Abruf');
+ }
+ }
+
  async function handleSave() {
  try {
  const method = editId && editId !== 'new' ? 'PUT' : 'POST';
@@ -364,7 +374,8 @@ export default function AdminPanel({ onClose }) {
  activeTab === 'smtp'
  ? '/api/admin/smtp'
  : `/api/admin/${activeTab}${editId && editId !== 'new' ? '/' + editId : ''}`;
- await api(base, { method, body: JSON.stringify(formData) });
+ const payload = activeTab === 'smtp' ? { ...formData, pop3Whitelist: whitelistList } : formData;
+	 await api(base, { method, body: JSON.stringify(payload) });
  setToast(editId ? 'Gespeichert' : 'Erstellt');
  setEditId(null);
  setFormData({});
@@ -1080,7 +1091,7 @@ export default function AdminPanel({ onClose }) {
 
           {/* Save Button */}
           <div className="bg-white rounded-2xl border border-gray-100 shadow-xl shadow-gray-100/50 p-6 sm:p-8">
-            <button onClick={handleSave} className={btnPrimary}>Alle Einstellungen speichern</button>
+            <div className="flex gap-3 flex-wrap"><button onClick={handleSave} className={btnPrimary}>Alle Einstellungen speichern</button>{activeTab === 'smtp' && <button onClick={fetchNow} className={btnSecondary}>Jetzt abrufen</button>}</div>
           </div>
         </div>
       )}
