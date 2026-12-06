@@ -3,7 +3,7 @@ import compression from 'compression';
 import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import cors from 'cors';
-import { readFileSync, writeFileSync, existsSync, mkdirSync, unlinkSync } from 'fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, unlinkSync, renameSync } from 'fs';
 import multer from 'multer';
 import sharp from 'sharp';
 import { join, dirname } from 'path';
@@ -44,7 +44,9 @@ function loadDb() {
 }
 
 function saveDb(db) {
-  writeFileSync(DATA_FILE, JSON.stringify(db, null, 2));
+  const temporaryFile = DATA_FILE + '.tmp-' + process.pid;
+  writeFileSync(temporaryFile, JSON.stringify(db, null, 2), { mode: 0o600 });
+  renameSync(temporaryFile, DATA_FILE);
 }
 
 function authMiddleware(req, res, next) {
@@ -530,7 +532,8 @@ function createImapConnection(smtp) {
     tls,
     tlsOptions: { servername: host },
     authTimeout: 10000,
-    connTimeout: 10000
+    connTimeout: 10000,
+    socketTimeout: 30000
   });
 }
 
@@ -541,117 +544,190 @@ function imapErrorMessage(err) {
   return err.message;
 }
 
+// Let a manual request join a poll that is already using the inbox.
+let activeAutoPost;
+
 async function processAutoPost({ manual = false } = {}) {
-  const db = loadDb();
-  const smtp = db.smtp;
+  const { smtp } = loadDb();
   if (!manual && !smtp.pop3AutoPost) return;
+  if (activeAutoPost) return activeAutoPost;
 
-  const imap = createImapConnection(smtp);
+  activeAutoPost = pollInbox(smtp);
   try {
-    await new Promise((resolve, reject) => {
-      imap.once('ready', () => {
-        imap.openBox('INBOX', false, (err) => {
-          if (err) return reject(err);
-          
-          // Search for UNSEEN messages
-          imap.search(['UNSEEN'], (err, results) => {
-            if (err) return reject(err);
-            if (!results.length) return resolve();
+    await activeAutoPost;
+  } finally {
+    activeAutoPost = undefined;
+  }
+}
 
-            const f = imap.fetch(results, { bodies: '' });
-            let processed = 0;
-            const total = results.length;
+function imapRequest(imap, send) {
+  return new Promise((resolve, reject) => {
+    const finish = (err, result) => {
+      imap.removeListener('error', finish);
+      imap.removeListener('close', onClose);
+      if (err) reject(err);
+      else resolve(result);
+    };
+    const onClose = () => finish(new Error('Die IMAP-Verbindung wurde vorzeitig beendet.'));
+    imap.once('error', finish);
+    imap.once('close', onClose);
+    try {
+      send(finish);
+    } catch (err) {
+      finish(err);
+    }
+  });
+}
 
-            f.on('message', (msg) => {
-              msg.on('body', async (stream) => {
-                try {
-                  const parsed = await simpleParser(stream);
-                  const sender = (parsed.from?.text || '').toLowerCase().trim();
-                  const subject = (parsed.subject || '').trim();
-                  const whitelist = (smtp.pop3Whitelist || []).map(e => e.toLowerCase());
-                  
-                  // Whitelist check
-                  const isAllowed = whitelist.length === 0 || whitelist.some(w => sender.includes(w));
-                  
-                  if (!isAllowed) {
-                    console.log(`[IMAP] Nachricht von ${sender} nicht in Whitelist - übersprungen`);
-                    // Mark as seen to avoid reprocessing
-                    imap.addFlags(results, ['\\Seen'], () => {});
-                    if (++processed === total) resolve();
-                    return;
-                  }
+async function archiveMailbox(imap) {
+  const boxes = await imapRequest(imap, done => imap.getBoxes(done));
+  const mailboxes = [];
+  function collect(children, prefix = '') {
+    for (const [name, box] of Object.entries(children || {})) {
+      const path = prefix + name;
+      if (!box.attribs?.includes('\\Noselect')) mailboxes.push({ name, path, box });
+      collect(box.children, path + (box.delimiter || ''));
+    }
+  }
+  collect(boxes);
+  const archive = mailboxes.find(({ box }) => box.attribs?.includes('\\Archive'))
+    || mailboxes.find(({ name }) => /^(archive|archiv)$/i.test(name));
+  if (archive) return archive.path;
 
-                  // Parse fixed format based on subject
-                  const textContent = parsed.text || '';
-                  const lines = textContent.split('\n').map(l => l.trim());
-                  
-                  const getField = (label) => {
-                    const line = lines.find(l => l.toLowerCase().startsWith(label.toLowerCase() + ':'));
-                    return line ? line.substring(line.indexOf(':') + 1).trim() : '';
-                  };
+  await imapRequest(imap, done => imap.addBox('Archiv', done));
+  return 'Archiv';
+}
 
-                  const title = getField('titel');
-                  const year = getField('jahr');
-                  const bodyText = getField('text');
-                  
-                  // Handle first attachment as cover image
-                  let imageUrl = null;
-                  if (parsed.attachments && parsed.attachments.length > 0) {
-                    const att = parsed.attachments[0];
-                    const ext = att.filename?.split('.').pop()?.toLowerCase() || 'jpg';
-                    const fname = `autopost-${Date.now()}.${ext}`;
-                    const uploadDir = join(__dirname, 'uploads');
-                    if (!existsSync(uploadDir)) mkdirSync(uploadDir, { recursive: true });
-                    
-                    // Optimize to webp
-                    try {
-                      const webpName = fname.replace(/\.[^.]+$/, '.webp');
-                      await sharp(att.content).resize(1200, null, { withoutEnlargement: true }).webp({ quality: 85 }).toFile(join(uploadDir, webpName));
-                      imageUrl = `/uploads/${webpName}`;
-                    } catch (imgErr) {
-                      // Fallback: save original
-                      writeFileSync(join(uploadDir, fname), att.content);
-                      imageUrl = `/uploads/${fname}`;
-                    }
-                  }
-
-                  // Create entry based on subject keyword
-                  const now = new Date().toISOString();
-                  const id = crypto.randomUUID();
-                  
-                  if (subject.toLowerCase().includes('news') && smtp.pop3NotifyNews && title) {
-                    db.news.unshift({ id, date: year || new Date().getFullYear().toString(), title, text: bodyText || textContent, image: imageUrl, createdAt: now });
-                    console.log(`[IMAP] News erstellt: "${title}" von ${sender}`);
-                  } else if ((subject.toLowerCase().includes('termin') || subject.toLowerCase().includes('event')) && smtp.pop3NotifyEvents && title) {
-                    // Try to parse date from text or use today
-                    const dateMatch = textContent.match(/(\d{4}-\d{2}-\d{2})/);
-                    const eventDate = dateMatch ? dateMatch[1] : now.split('T')[0];
-                    db.events.unshift({ id, date: eventDate, title, desc: bodyText || textContent, image: imageUrl, createdAt: now });
-                    console.log(`[IMAP] Termin erstellt: "${title}" von ${sender}`);
-                  } else {
-                    console.log(`[IMAP] Betreff "${subject}" passt zu keinem aktivierten Bereich oder Titel fehlt`);
-                  }
-                  
-                  saveDb(db);
-                  
-                } catch (parseErr) {
-                  console.error('[IMAP] Fehler beim Verarbeiten:', parseErr.message);
-                }
-                
-                if (++processed === total) resolve();
-              });
-            });
-            
-            f.once('error', reject);
-            f.once('end', () => { if (processed === 0) resolve(); });
-          });
-        });
+function readInboxMail(imap, uid) {
+  return imapRequest(imap, done => {
+    const fetch = imap.fetch(uid, { bodies: '', markSeen: false });
+    let parsed;
+    fetch.on('message', message => {
+      message.once('body', stream => {
+        parsed = simpleParser(stream).then(mail => ({ mail }), error => ({ error }));
       });
-      
-      imap.on('error', reject);
-      imap.once('end', () => reject(new Error('Die IMAP-Verbindung wurde vorzeitig beendet.')));
+    });
+    fetch.once('error', done);
+    fetch.once('end', async () => {
+      const result = await parsed;
+      done(result?.error, result?.mail);
+    });
+  });
+}
+
+async function createMailPost(parsed, smtp) {
+  const subject = (parsed.subject || '').trim().toLowerCase();
+  const text = parsed.text || '';
+  const lines = text.split('\n').map(line => line.trim());
+  const getField = label => {
+    const line = lines.find(value => value.toLowerCase().startsWith(label + ':'));
+    return line ? line.slice(line.indexOf(':') + 1).trim() : '';
+  };
+  const title = getField('titel');
+  const isNews = subject.includes('news') && smtp.pop3NotifyNews;
+  const isEvent = (subject.includes('termin') || subject.includes('event')) && smtp.pop3NotifyEvents;
+  if (!title || (!isNews && !isEvent)) return;
+
+  const id = crypto.randomUUID();
+  const attachment = parsed.attachments?.[0];
+  let image = null;
+  if (attachment) {
+    const uploadDir = join(__dirname, 'uploads');
+    mkdirSync(uploadDir, { recursive: true });
+    const baseName = 'autopost-' + id;
+    try {
+      await sharp(attachment.content).resize(1200, null, { withoutEnlargement: true })
+        .webp({ quality: 85 }).toFile(join(uploadDir, baseName + '.webp'));
+      image = `/uploads/${baseName}.webp`;
+    } catch {
+      const extension = attachment.filename?.match(/\.([a-z0-9]+)$/i)?.[1]?.toLowerCase() || 'jpg';
+      const fileName = baseName + '.' + extension;
+      writeFileSync(join(uploadDir, fileName), attachment.content);
+      image = '/uploads/' + fileName;
+    }
+  }
+
+  const createdAt = new Date().toISOString();
+  const content = getField('text') || text;
+  const common = { id, title, image, createdAt };
+  return isNews
+    ? { collection: 'news', entry: { ...common, date: getField('jahr') || new Date().getFullYear().toString(), text: content } }
+    : { collection: 'events', entry: { ...common, date: text.match(/\d{4}-\d{2}-\d{2}/)?.[0] || createdAt.slice(0, 10), desc: content } };
+}
+
+async function pollInbox(smtp) {
+  const imap = createImapConnection(smtp);
+  let connectionError;
+  imap.on('error', err => { connectionError = err; });
+  imap.once('close', () => { connectionError ||= new Error('Die IMAP-Verbindung wurde vorzeitig beendet.'); });
+  const request = send => {
+    if (connectionError) throw connectionError;
+    return imapRequest(imap, send);
+  };
+
+  try {
+    await request(done => {
+      imap.once('ready', () => done());
       imap.connect();
     });
+    const inbox = await request(done => imap.openBox('INBOX', false, done));
+    const mailboxKey = JSON.stringify([
+      smtp.pop3Host.trim().toLowerCase(), smtp.pop3User, Number(smtp.pop3Port || (smtp.pop3Secure !== false ? 993 : 143)), inbox.uidvalidity
+    ]);
+    const pending = loadDb().pendingMailArchives?.[mailboxKey] || {};
+    const pendingUids = Object.keys(pending);
+    const criteria = pendingUids.length ? [['OR', 'UNSEEN', ['UID', ...pendingUids]]] : ['UNSEEN'];
+    const uids = await request(done => imap.search(criteria, done));
+
+    let archive;
+    const whitelist = (smtp.pop3Whitelist || []).map(email => email.toLowerCase());
+    let archiveError;
+    let processingError;
+    for (const uid of uids) {
+      try {
+        if (!pending[uid]) {
+          if (connectionError) throw connectionError;
+          const parsed = await readInboxMail(imap, uid);
+          if (!parsed) continue;
+          const sender = (parsed.from?.text || '').toLowerCase().trim();
+          if (whitelist.length && !whitelist.some(email => sender.includes(email))) {
+            await request(done => imap.addFlags(uid, ['\\Seen'], done));
+            continue;
+          }
+
+          const post = await createMailPost(parsed, smtp);
+          if (!post) continue;
+
+          // Persist the post and its pending move in the same database write.
+          const db = loadDb();
+          db[post.collection].unshift(post.entry);
+          db.pendingMailArchives ??= {};
+          db.pendingMailArchives[mailboxKey] ??= {};
+          db.pendingMailArchives[mailboxKey][uid] = true;
+          saveDb(db);
+        }
+      } catch (err) {
+        if (connectionError) throw connectionError;
+        console.error(`[IMAP] Nachricht ${uid} konnte nicht verarbeitet werden:`, err.message);
+        processingError = err;
+        continue;
+      }
+
+      try {
+        archive ??= await archiveMailbox(imap);
+        await request(done => imap.move(uid, archive, done));
+      } catch (err) {
+        archiveError = err;
+        continue;
+      }
+
+      const db = loadDb();
+      delete db.pendingMailArchives[mailboxKey][uid];
+      if (!Object.keys(db.pendingMailArchives[mailboxKey]).length) delete db.pendingMailArchives[mailboxKey];
+      saveDb(db);
+    }
+    if (archiveError) throw new Error('Mail wurde veröffentlicht. Verschieben ins Archiv fehlgeschlagen: ' + imapErrorMessage(archiveError));
+    if (processingError) throw processingError;
   } finally {
     imap.end();
   }
