@@ -421,6 +421,27 @@ export default function AdminPanel({ onClose }) {
  } catch {}
  }
 
+ async function sendReply(id) {
+   const text = replyText.trim();
+   if (!text || sendingReply) return;
+
+   setSendingReply(true);
+   try {
+     await api(`/api/admin/messages/${id}/reply`, {
+       method: 'POST',
+       body: JSON.stringify({ replyText: text }),
+     });
+     setReplyingId(null);
+     setReplyText('');
+     setToast('Antwort gesendet');
+     await loadData('messages');
+   } catch (err) {
+     setToast(err.message);
+   } finally {
+     setSendingReply(false);
+   }
+ }
+
  function startEdit(item) {
  setEditId(item.id);
  setFormData({ ...item });
@@ -923,7 +944,7 @@ export default function AdminPanel({ onClose }) {
               </button>
             )}
             {!m.replied && replyingId !== m.id && (
-              <button onClick={() => { setReplyingId(m.id); setReplyText(''); }} className="text-primary text-xs font-bold hover:underline">
+              <button onClick={() => { setReplyingId(m.id); setReplyText(''); }} disabled={sendingReply} className="text-primary text-xs font-bold hover:underline">
                 Antworten
               </button>
             )}
@@ -938,6 +959,7 @@ export default function AdminPanel({ onClose }) {
               <textarea
                 className={`${inputClass} min-h-[100px] resize-y mb-3`}
                 value={replyText}
+                disabled={sendingReply}
                 onChange={(e) => setReplyText(e.target.value)}
                 placeholder="Ihre Antwort an den Kunden..."
               />
@@ -951,6 +973,7 @@ export default function AdminPanel({ onClose }) {
                 </button>
                 <button
                   onClick={() => { setReplyingId(null); setReplyText(''); }}
+                  disabled={sendingReply}
                   className="text-sm px-4 py-2 text-gray-500 font-medium hover:text-gray-700"
                 >
                   Abbrechen
