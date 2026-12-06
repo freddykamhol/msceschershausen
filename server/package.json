@@ -7,6 +7,7 @@
     "dev": "node --watch index.js"
   },
   "dependencies": {
+    "@hyzyla/pdfium": "^2.1.13",
     "bcryptjs": "^3.0.2",
     "compression": "^1.8.2",
     "cors": "^2.8.5",

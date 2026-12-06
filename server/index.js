@@ -6,6 +6,7 @@ import cors from 'cors';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, unlinkSync, renameSync } from 'fs';
 import multer from 'multer';
 import sharp from 'sharp';
+import { PDFiumLibrary } from '@hyzyla/pdfium';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
 import bcrypt from 'bcryptjs';
@@ -19,6 +20,12 @@ const DATA_FILE = join(__dirname, 'data', 'db.json');
 const JWT_SECRET = process.env.JWT_SECRET || 'msc-eschershausen-secret-2026';
 if (!process.env.JWT_SECRET) console.warn('[SECURITY] JWT_SECRET not set via env, using default. Set JWT_SECRET env var for production!');
 const PORT = process.env.PORT || 3001;
+const eventDateFormatter = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Europe/Berlin',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
 
 const defaultDb = {
   users: [{ username: 'admin', password: bcrypt.hashSync('msc2025', 10), role: 'admin' }],
@@ -36,17 +43,39 @@ const defaultDb = {
   smtp: { host: '', port: 587, user: '', pass: '', secure: false, from: 'info@msc-eschershausen.de' }
 };
 
+function readDb() {
+  return existsSync(DATA_FILE)
+    ? JSON.parse(readFileSync(DATA_FILE, 'utf-8'))
+    : structuredClone(defaultDb);
+}
+
 function loadDb() {
-  try {
-    if (!existsSync(DATA_FILE)) return structuredClone(defaultDb);
-    return JSON.parse(readFileSync(DATA_FILE, 'utf-8'));
-  } catch { return structuredClone(defaultDb); }
+  try { return readDb(); }
+  catch { return structuredClone(defaultDb); }
 }
 
 function saveDb(db) {
   const temporaryFile = DATA_FILE + '.tmp-' + process.pid;
   writeFileSync(temporaryFile, JSON.stringify(db, null, 2), { mode: 0o600 });
   renameSync(temporaryFile, DATA_FILE);
+}
+
+function removeExpiredEvents() {
+  const hasDatabase = existsSync(DATA_FILE);
+  const db = readDb();
+  const today = eventDateFormatter.format(new Date());
+  const events = db.events.filter(({ date }) => {
+    if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) || date >= today) return true;
+    const parsedDate = new Date(date);
+    return Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date;
+  });
+  if (hasDatabase && events.length !== db.events.length) saveDb({ ...db, events });
+  return events;
+}
+
+function cleanUpEvents() {
+  try { removeExpiredEvents(); }
+  catch (err) { console.error('[Termine] Bereinigung fehlgeschlagen:', err.message); }
 }
 
 function authMiddleware(req, res, next) {
@@ -122,7 +151,7 @@ function sanitize(obj) {
 
 // Public endpoints
 app.get('/api/news', (req, res) => res.json(loadDb().news));
-app.get('/api/events', (req, res) => res.json(loadDb().events));
+app.get('/api/events', (req, res) => res.json(removeExpiredEvents()));
 app.get('/api/gallery', (req, res) => res.json(loadDb().gallery));
 
 // Auth
@@ -615,6 +644,30 @@ function readInboxMail(imap, uid) {
   });
 }
 
+function isPdfAttachment(attachment) {
+  return /^application\/pdf$/i.test(attachment.contentType)
+    || /\.pdf$/i.test(attachment.filename)
+    || attachment.content.subarray(0, 5).toString() === '%PDF-';
+}
+
+async function writePdfPreview(content, outputPath) {
+  const library = await PDFiumLibrary.init();
+  let document;
+  try {
+    document = await library.loadDocument(content);
+    const page = document.getPage(0);
+    const { originalWidth, originalHeight } = page.getOriginalSize();
+    const scale = 1200 / Math.max(originalWidth, originalHeight);
+    const renderWidth = Math.max(1, Math.round(originalWidth * scale));
+    const renderHeight = Math.max(1, Math.round(originalHeight * scale));
+    const { data, width, height } = await page.render({ width: renderWidth, height: renderHeight });
+    await sharp(data, { raw: { width, height, channels: 4 } }).webp({ quality: 85 }).toFile(outputPath);
+  } finally {
+    document?.destroy();
+    library.destroy();
+  }
+}
+
 async function createMailPost(parsed, smtp) {
   const subject = (parsed.subject || '').trim().toLowerCase();
   const text = parsed.text || '';
@@ -629,17 +682,24 @@ async function createMailPost(parsed, smtp) {
   if (!title || (!isNews && !isEvent)) return;
 
   const id = crypto.randomUUID();
-  const attachment = parsed.attachments?.[0];
+  const pdf = parsed.attachments?.find(isPdfAttachment);
+  const attachment = pdf || parsed.attachments?.[0];
   let image = null;
   if (attachment) {
     const uploadDir = join(__dirname, 'uploads');
     mkdirSync(uploadDir, { recursive: true });
     const baseName = 'autopost-' + id;
     try {
-      await sharp(attachment.content).resize(1200, null, { withoutEnlargement: true })
-        .webp({ quality: 85 }).toFile(join(uploadDir, baseName + '.webp'));
+      const outputPath = join(uploadDir, baseName + '.webp');
+      if (pdf) {
+        await writePdfPreview(pdf.content, outputPath);
+      } else {
+        await sharp(attachment.content).resize(1200, null, { withoutEnlargement: true })
+          .webp({ quality: 85 }).toFile(outputPath);
+      }
       image = `/uploads/${baseName}.webp`;
-    } catch {
+    } catch (err) {
+      if (pdf) throw new Error('Das PDF konnte nicht in WebP umgewandelt werden.', { cause: err });
       const extension = attachment.filename?.match(/\.([a-z0-9]+)$/i)?.[1]?.toLowerCase() || 'jpg';
       const fileName = baseName + '.' + extension;
       writeFileSync(join(uploadDir, fileName), attachment.content);
@@ -647,12 +707,13 @@ async function createMailPost(parsed, smtp) {
     }
   }
 
-  const createdAt = new Date().toISOString();
+  const now = new Date();
+  const createdAt = now.toISOString();
   const content = getField('text') || text;
   const common = { id, title, image, createdAt };
   return isNews
     ? { collection: 'news', entry: { ...common, date: getField('jahr') || new Date().getFullYear().toString(), text: content } }
-    : { collection: 'events', entry: { ...common, date: text.match(/\d{4}-\d{2}-\d{2}/)?.[0] || createdAt.slice(0, 10), desc: content } };
+    : { collection: 'events', entry: { ...common, date: text.match(/\d{4}-\d{2}-\d{2}/)?.[0] || eventDateFormatter.format(now), desc: content } };
 }
 
 async function pollInbox(smtp) {
@@ -817,4 +878,6 @@ if (existsSync(distDir)) {
 }
 
 
+cleanUpEvents();
+setInterval(cleanUpEvents, 60_000).unref();
 app.listen(PORT, () => console.log(`MSC Backend running on http://localhost:${PORT}`));

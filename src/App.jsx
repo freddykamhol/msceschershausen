@@ -67,10 +67,6 @@ const EVENTS_STORAGE_KEY = 'msc-events'
 const MESSAGES_STORAGE_KEY = 'msc-messages'
 const SESSION_KEY = 'msc-session'
 
-const defaultEvents = [
-  { date: '2026-01-10', title: 'Grünkohlwanderung 2026', desc: 'Traditionelle Wanderung mit anschließendem Grünkohlessen' },
-  { date: '2026-05-16', title: 'Spargelfahrt 2026', desc: 'Gemeinsame Ausfahrt in die Spargelsaison' },
-]
 const defaultSmtp = { host: '', port: 587, user: '', pass: '', secure: false, from: 'info@msc-eschershausen.de' }
 
 function loadLS(key, fallback) {
@@ -98,11 +94,11 @@ function HomePage() {
  const [eventLightbox, setEventLightbox] = useState(null);
  const navigate = useNavigate();
   const [newsData, setNewsData] = useState(defaultNews);
-  const [eventsData, setEventsData] = useState(defaultEvents);
+  const [eventsData, setEventsData] = useState([]);
 
   useEffect(() => {
     fetch(API_BASE + '/api/news').then(r => r.ok ? r.json() : Promise.reject()).then(d => Array.isArray(d) && d.length ? setNewsData(d) : null).catch(() => {});
-    fetch(API_BASE + '/api/events').then(r => r.ok ? r.json() : Promise.reject()).then(d => Array.isArray(d) && d.length ? setEventsData(d) : null).catch(() => {});
+    fetch(API_BASE + '/api/events').then(r => r.ok ? r.json() : Promise.reject()).then(d => Array.isArray(d) ? setEventsData(d) : null).catch(() => {});
   }, []);
 
   return (
@@ -179,7 +175,7 @@ function HomePage() {
                 </div>
               </div>
             ))}
-            {eventsData.length === 0 && <p className="text-center text-text-light py-8">Keine upcoming Termine.</p>}
+            {eventsData.length === 0 && <p className="text-center text-text-light py-8">Keine anstehenden Termine.</p>}
           </div>
         </div>
       </section>
